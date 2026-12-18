@@ -1,0 +1,6 @@
+/goal
+GOAL: Complete goals 1 to 3 of docs/goals/sales/tasklist.md, in order, up to a tested script scripts/sales_report.py that cleans the sales export and writes the CFO .xlsx monthly report (net revenue in EUR, number of orders, refunds total), with an --expected check for the user's 48 213,50 EUR figure.
+METHOD: for each goal N: read docs/goals/sales/goal_N.md and the shared rules in tasklist.md; do the goal; tick its tasks in tasklist.md; launch the goal-reviewer subagent (instructions in tasklist.md) and show its verdict; if the review passes, make a local commit for the goal. Never move on to the next goal unless the review passes.
+DONE WHEN: all 3 goals are ticked in tasklist.md, each with a passed review shown and a commit, and the final run command, the sample report values and the passing unit tests are shown in the conversation, with the 48 213,50 EUR check on the real file clearly handed to the user to run.
+IF BLOCKED: stop, write the blocker in tasklist.md (exact cause, what is done, what you need from me) and report it. Never bypass a shared rule.
+LIMIT: at most 40 iterations of your work loop per goal (one iteration = one response with its tool calls); beyond that, stop with a progress report.

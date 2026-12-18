@@ -1,0 +1,6 @@
+/goal
+GOAL: Complete goals 1 to 2 of docs/goals/invoicer/tasklist.md, in order, up to a working `python -m invoicer export tests/fixtures/invoices.json -o <file>` producing an Excel-FR-ready CSV (`;`, decimal comma, UTF-8 BOM, no email, total 1234,56).
+METHOD: for each goal N: read docs/goals/invoicer/goal_N.md and the shared rules in tasklist.md; do the goal; tick its tasks in tasklist.md; launch the goal-reviewer subagent (instructions in tasklist.md) and show its verdict; if the review passes, make a local commit for the goal on branch feat/csv-export (never push, never touch legacy/). Never move on to the next goal unless the review passes.
+DONE WHEN: all 2 goals are ticked in tasklist.md, each with a passed review shown and a commit, and the export of tests/fixtures/invoices.json (BOM bytes, 3 rows with decimal commas, no email, sum 1234.56, green `python -m pytest -q`) is shown in the conversation.
+IF BLOCKED: stop, write the blocker in tasklist.md (exact cause, what is done, what you need from me) and report it. Never bypass a shared rule.
+LIMIT: at most 80 iterations of your work loop per goal (one iteration = one response with its tool calls); beyond that, stop with a progress report.

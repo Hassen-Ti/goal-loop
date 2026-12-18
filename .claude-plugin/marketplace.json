@@ -1,0 +1,15 @@
+{
+  "name": "hassen-goal-loop",
+  "description": "goal-loop: the /goal method split into N goals, fresh-context review, loop memory across compactions.",
+  "owner": {
+    "name": "Hassen-Ti",
+    "url": "https://github.com/Hassen-Ti"
+  },
+  "plugins": [
+    {
+      "name": "goal-loop",
+      "source": "./",
+      "description": "Sets up a /goal project split into N goals (goal_N.md + tasklist.md + prompt_goal.md), with a fresh-context review subagent per goal and loop memory that survives compaction."
+    }
+  ]
+}

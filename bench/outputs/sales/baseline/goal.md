@@ -1,0 +1,11 @@
+/goal Deliver the sales cleaning + monthly report tool described in docs/goals/sales/spec.md (read it first; it holds the confirmed rules). Work only in this repo; never modify data/raw/; no network; only openpyxl as a dependency.
+
+The goal is met only when ALL of these are visible in this conversation, as pasted command output, not as claims:
+
+1. A script under scripts/ exists, takes a fiscal month argument (e.g. 2026-11) plus input CSV and rates paths, and uses the fiscal month window 26th of previous month to 25th inclusive. Show `git status` or a file listing proving the script, tests, and that data/raw/sales_2026-11.csv is unchanged (`git diff --stat -- data/raw` empty).
+2. The unit tests ran and the full pytest/unittest output is pasted, all passing. Tests must cover: order 1001 (2026-10-27) kept in fiscal 2026-11; a row dated outside the window excluded; any @example.com email excluded (including different case); negative amount netted as refund; CHF converted at 0.95 from rates/fixed_rates.csv; a currency with no rate making the script exit non-zero with a message naming currency and order_id and writing no report.
+3. Running the script on data/raw/sales_2026-11.csv was shown, with its console output pasted, and the numbers equal the hand-computed ones: net revenue 3990.00 EUR, orders 2, refunds total -150.00 EUR (1 refund row), 1 test order excluded.
+4. The generated .xlsx was re-opened with openpyxl in a separate command and its cell values printed, showing net revenue, order count and refunds total matching point 3. A cleaned CSV exists in a new folder (not data/raw/) and its contents were printed.
+5. A DOC entry or README section explains how to run it, and states that the user must verify the real November export totals 48 213,50 EUR net on their machine, since that figure cannot be checked from the sample. Do not claim that figure was verified.
+
+If a rule in the spec conflicts with the data or something is ambiguous, do not guess silently: state it in the conversation and keep the spec's rule. If blocked on something only the user can provide after two attempts, stop and say exactly what is needed. Finish with a short summary listing each of points 1-5 and where its proof appears.

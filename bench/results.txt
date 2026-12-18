@@ -1,0 +1,6 @@
+invoicer  baseline  facts  9/10  missed: F1                    criteria  0 (with command  0)  limit:y blocked:y  user-rounds:1  files:2
+invoicer  skill     facts 10/10  missed: none                  criteria 13 (with command 13)  limit:y blocked:n  user-rounds:2  files:5
+blog      baseline  facts  6/8   missed: F5 F8                 criteria  0 (with command  0)  limit:n blocked:y  user-rounds:1  files:3
+blog      skill     facts  8/8   missed: none                  criteria 22 (with command 22)  limit:y blocked:y  user-rounds:3  files:6
+sales     baseline  facts  8/8   missed: none                  criteria  0 (with command  0)  limit:n blocked:y  user-rounds:1  files:2
+sales     skill     facts  8/8   missed: none                  criteria 16 (with command 16)  limit:y blocked:n  user-rounds:3  files:6
